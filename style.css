@@ -1,0 +1,64 @@
+/* ===== RESET ===== */
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Arial', sans-serif; }
+body { background:#f5f6fa; color:#333; transition: all 0.3s; }
+h1,h2,h3,h4,h5,h6 { margin:0; }
+
+/* ===== CONTAINER ===== */
+.container { max-width:1200px; margin:20px auto; padding:0 15px; }
+.header { display:flex; align-items:center; gap:12px; margin-bottom:20px; }
+.logo { width:60px; height:60px; border-radius:8px; }
+.brand h1 { font-size:1.5rem; }
+.brand p { font-size:0.85rem; color:#555; }
+
+/* ===== TOOLBAR ===== */
+.toolbar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+.btn { padding:6px 12px; border:none; border-radius:6px; cursor:pointer; background:#007bff; color:#fff; transition:0.2s; }
+.btn:hover { opacity:0.85; }
+.btn.primary { background:#28a745; }
+.btn.warn { background:#dc3545; }
+
+/* ===== INPUTS ===== */
+input[type=text], input[type=number] { padding:6px 8px; border:1px solid #ccc; border-radius:6px; width:100%; transition:0.2s; }
+input[type=text]:focus, input[type=number]:focus { outline:none; border-color:var(--primary,#007bff); }
+
+/* ===== GRID ===== */
+.grid { display:flex; gap:20px; flex-wrap:wrap; }
+.grid > div { flex:1 1 400px; }
+
+/* ===== CARD ===== */
+.card { background:#fff; border-radius:12px; padding:16px; box-shadow:0 2px 6px rgba(0,0,0,0.08); margin-bottom:12px; transition:0.3s; }
+.card:hover { box-shadow:0 4px 12px rgba(0,0,0,0.12); }
+
+/* ===== SMALL ROW ===== */
+.small-row { display:flex; gap:8px; margin-bottom:8px; }
+
+/* ===== TABLE ===== */
+table { width:100%; border-collapse:collapse; margin-top:8px; }
+th, td { padding:8px; border-bottom:1px solid #eee; text-align:left; }
+th.text-right, td.text-right { text-align:right; }
+.action-btn { background:#dc3545; color:#fff; border:none; padding:4px 8px; border-radius:4px; cursor:pointer; }
+.action-btn:hover { opacity:0.85; }
+
+/* ===== TOTAL BOX ===== */
+.total-box { background:#f1f3f6; }
+.big-total { font-size:1.2rem; font-weight:700; color:#007bff; }
+
+/* ===== METODE PEMBAYARAN ===== */
+#qrisSection img { width:200px; height:200px; display:block; margin:12px 0; }
+
+/* ===== DARK MODE ===== */
+body.dark { background:#1e1e2f; color:#ddd; }
+body.dark .card { background:#2b2b3b; box-shadow:0 2px 6px rgba(0,0,0,0.5); }
+body.dark input { background:#3b3b4b; color:#fff; border:1px solid #555; }
+body.dark th, body.dark td { border-color:#444; }
+
+/* ===== THEME ALFAMART ===== */
+body.theme-alfamart { --primary:#0054a4; }
+body.theme-alfamart .btn { background:var(--primary); }
+
+/* ===== THEME INDOMARET ===== */
+body.theme-indomaret { --primary:#0078ff; }
+body.theme-indomaret .btn { background:var(--primary); }
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){ .grid { flex-direction:column; } }

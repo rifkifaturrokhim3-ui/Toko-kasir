@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toko Rifki Abadi - Kasir Modern</title>
+<link rel="stylesheet" href="style.css">
+
+<!-- html5-qrcode library -->
+<script src="https://unpkg.com/html5-qrcode@2.3.9/minified/html5-qrcode.min.js"></script>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <img src="kucing-logo.jpg" alt="logo" class="logo">
+    <div class="brand">
+      <h1>TOKO RIFKI ABADI</h1>
+      <p>Kasir Modern — Flat UI • Offline-ready</p>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+    <button class="btn" onclick="tampilChart()">📈 Grafik Penjualan</button>
+    <button class="btn" onclick="setTema('alfamart')">🎨 Tema Alfamart</button>
+    <button class="btn" onclick="setTema('indomaret')">🎨 Tema Indomaret</button>
+    <button class="btn warn" onclick="undoBarang()">⏪ Undo Barang Terakhir</button>
+    <button class="btn warn" onclick="resetKasir()">🧹 Reset Semua</button>
+  </div>
+
+  <label>Cari Barang</label>
+  <input type="text" id="searchBarang" placeholder="Cari nama barang..." oninput="filterTabel()">
+
+  <div class="grid">
+    <div>
+      <div class="card">
+        <label>Scan / Barcode</label>
+        <div class="small-row">
+          <input type="text" id="barcode" placeholder="Masukkan barcode">
+          <button class="btn" onclick="scanBarcodeInput()">Tambah</button>
+          <button class="btn primary" onclick="startScan()">📷 Scan Webcam</button>
+        </div>
+        <div id="reader" style="width:300px; margin-top:10px;"></div>
+
+        <hr style="margin:12px 0;border:none;border-top:1px solid #f0f3f8">
+        <label>Nama Barang</label>
+        <input type="text" id="nama" placeholder="Contoh: Indomie Goreng">
+
+        <div class="small-row">
+          <div style="flex:1">
+            <label>Harga (Rp)</label>
+            <input type="number" id="harga" placeholder="0">
+          </div>
+          <div style="width:110px">
+            <label>Jumlah</label>
+            <input type="number" id="jumlah" placeholder="1" value="1">
+          </div>
+        </div>
+        <button class="btn primary" onclick="tambahBarang()">➕ Tambah ke Keranjang</button>
+
+        <table>
+          <thead>
+            <tr><th>Nama</th><th>Harga</th><th>Jumlah</th><th class="text-right">Total</th><th> </th></tr>
+          </thead>
+          <tbody id="tabel"></tbody>
+        </table>
+      </div>
+
+      <div class="card" style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn" onclick="muatStok()">Muat Stok</button>
+        <button class="btn" onclick="simpanStok()">Simpan Stok</button>
+        <button class="btn" onclick="exportCSV()">Export CSV</button>
+        <button class="btn" onclick="exportExcel()">Export Excel</button>
+        <button class="btn warn" onclick="printStruk()">Print Struk</button>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="card total-box">
+        <h3>Ringkasan</h3>
+        <div style="display:flex;justify-content:space-between">
+          <div>Sub Total</div>
+          <div id="subTotalText">Rp 0</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:8px">
+          <div>Diskon (%)</div>
+          <div><input id="diskonPersen" type="number" value="0" min="0" style="width:120px"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:8px">
+          <div>Diskon (Rp)</div>
+          <div><input id="diskonNominal" type="number" value="0" min="0" style="width:120px"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:10px">
+          <div><strong>Total Setelah Diskon</strong></div>
+          <div id="totalSetelahDiskon" class="big-total">Rp 0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <label>Metode Pembayaran</label>
+        <div style="display:flex;gap:12px;margin-bottom:8px">
+          <label><input type="radio" name="metode" value="cash" checked> Tunai</label>
+          <label><input type="radio" name="metode" value="qris"> QR / E-Wallet</label>
+        </div>
+
+        <div id="inputCash">
+          <label>Uang Dibayar (Rp)</label>
+          <input type="number" id="bayar" placeholder="Masukkan uang pembeli">
+          <button class="btn primary" onclick="hitungKembalian()">Hitung Kembalian</button>
+        </div>
+
+        <div id="qrisSection" style="display:none;">
+          <p>Pembayaran via QRIS / E-Wallet. Scan QR berikut:</p>
+          <img src="https://via.placeholder.com/200x200.png?text=QR+Payment" alt="QR Code" id="qrisImg">
+          <button class="btn primary" onclick="bayarQR()">Bayar via QR</button>
+        </div>
+
+        <div style="margin-top:12px">
+          <div style="display:flex;justify-content:space-between">
+            <div>Kembalian</div>
+            <div id="kembalian" style="font-weight:700">Rp 0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Dashboard Ringkas</h3>
+        <div style="display:flex;justify-content:space-between">
+          <div>Barang terdaftar</div>
+          <div id="countBarang">0</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:8px">
+          <div>Pendapatan (estimasi)</div>
+          <div id="estimPendapatan">Rp 0</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
